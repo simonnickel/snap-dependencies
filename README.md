@@ -36,9 +36,9 @@ A small Dependency Injection container for Swift.
 
 ## Limitations
 
-* One instance per `KeyPath` for the lifetime of the container; no per-resolution lifetimes. See [TODO-2](docs/todo/todos.md).
+* One instance per `KeyPath` for the lifetime of the container; no per-resolution lifetimes.
 * Dependencies are immutable in `.live`; replacement is only available via overrides in `.preview` and `.test`.
-* The container is a process-wide singleton. Tests share state, so call `Dependencies.reset()` between tests (currently `internal` — consumers need `@testable import`). See [TODO-1 and TODO-8](docs/todo/todos.md).
+* The container is a process-wide singleton. Tests share state, so call `Dependencies.reset()` between tests (currently `internal` — consumers need `@testable import`). See [public-reset](docs/todo/public-reset/).
 
 
 ## Demo project
