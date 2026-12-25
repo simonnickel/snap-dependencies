@@ -90,6 +90,8 @@ final public class Dependencies: Sendable {
 	///
 	/// Typically used in tests, where the cache starts empty (via `Dependencies.reset()`)
 	/// and overrides are set before any dependency is resolved.
+	///
+	/// Only allowed in tests and previews. Anywhere else, it stops the app.
 	public static func override<Dependency>(
 		_ keyPath: KeyPath<Dependencies, Dependency>,
 		with factory: @escaping Factory
@@ -111,6 +113,8 @@ final public class Dependencies: Sendable {
 	/// Typically used in `#Preview {}`, where SwiftUI prepares views before the preview
 	/// body runs, so dependencies may already be cached against their un-overridden
 	/// definitions when the override is set.
+	///
+	/// Only allowed in tests and previews. Anywhere else, it stops the app.
 	public static func overrideResettingAll<Dependency>(
 		_ keyPath: KeyPath<Dependencies, Dependency>,
 		with factory: @escaping Factory
