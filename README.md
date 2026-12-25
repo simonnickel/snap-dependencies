@@ -102,7 +102,7 @@ Use `.lazy` for SwiftUI views (SwiftUI may construct views before `#Preview {}` 
 ```swift
 @testable import SnapDependencies
 
-@Suite
+@Suite(.serialized)
 @MainActor
 struct MyTests {
     init() { Dependencies.reset() }    // start each test from a clean cache
@@ -113,6 +113,8 @@ struct MyTests {
     }
 }
 ```
+
+All tests share one container, so tests that use overrides have to run one after another. `.serialized` only covers its own suite. Nest several suites in a serialized one to cover all of them.
 
 ### Forwarding (optional)
 
