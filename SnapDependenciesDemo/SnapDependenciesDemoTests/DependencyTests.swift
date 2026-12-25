@@ -7,7 +7,7 @@ import Testing
 @testable import SnapDependenciesDemo
 @testable import SnapDependencies
 
-@Suite
+@Suite(.serialized)
 @MainActor
 struct DependencyTests {
 	
