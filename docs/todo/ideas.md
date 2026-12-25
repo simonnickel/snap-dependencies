@@ -10,4 +10,3 @@
 ## Unreviewed
 
 - **Tests with `swift test`**: Let the tests run with `swift test`. `ProcessInfo.isTest` of `snap-foundation` relies on an environment variable that `swift test` does not set, so the first override traps.
-- **Release instances outside of the lock**: `override`, `overrideResettingAll` and `reset()` release the instances they remove while the container holds its lock. An instance that resolves a dependency in its `deinit` stops the process.
