@@ -10,3 +10,4 @@
 ## Unreviewed
 
 - **Tests with `swift test`**: Let the tests run with `swift test`. `ProcessInfo.isTest` of `snap-foundation` relies on an environment variable that `swift test` does not set, so the first override traps.
+- **Typed override factories**: Let the factories of `override` and `overrideResettingAll` return the type of the dependency instead of `any Sendable`, so a wrong type is a compile error instead of a trap. In a trial, only the signatures changed and the existing tests passed.
